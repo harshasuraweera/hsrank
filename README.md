@@ -1,9 +1,11 @@
 # HSRank
 
+[PyPI](https://pypi.org/project/hsrank/) · [Source](https://github.com/harshasuraweera/hsrank) · [Builds](https://github.com/harshasuraweera/hsrank/actions/workflows/ci.yml)
+
 Did the retriever find the right source? Score ranked document or chunk IDs against reviewed labels before calling a language model. Python 3.11+, standard library only.
 
 ```sh
-python -m pip install git+https://github.com/harshasuraweera/hsrank.git
+python -m pip install hsrank
 ```
 
 ```python
@@ -54,3 +56,7 @@ python -m pip install '.[test]'
 python examples/compare.py
 python -m pytest -q
 ```
+
+## Releases
+
+Update the version in `pyproject.toml` and merge it into `main`. Push a matching tag from that commit, for example `git tag v0.1.1 && git push origin v0.1.1`. The CI workflow runs the tests, builds and checks the wheel and source distribution, then publishes both to PyPI using Trusted Publishing. Branch pushes and pull requests run checks only.

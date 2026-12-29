@@ -18,5 +18,7 @@ test = ["pytest>=8"]
 where = ["src"]
 
 [project.urls]
+Homepage = "https://github.com/harshasuraweera/hsrank"
+Documentation = "https://github.com/harshasuraweera/hsrank#readme"
 Repository = "https://github.com/harshasuraweera/hsrank"
 Issues = "https://github.com/harshasuraweera/hsrank/issues"
