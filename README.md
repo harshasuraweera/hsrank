@@ -1,8 +1,18 @@
 # HSRank
 
+**Measure retrieval.** Check the order and coverage of retrieved IDs.
+
+```python
+import hsrank
+
+scores = hsrank.score(['travel', 'leave'], ['leave'], k=2)
+```
+
+Hit rate, precision, recall and reciprocal rank. No generated answer or model key required.
+
 [PyPI](https://pypi.org/project/hsrank/) · [Source](https://github.com/harshasuraweera/hsrank) · [Builds](https://github.com/harshasuraweera/hsrank/actions/workflows/ci.yml)
 
-Did the retriever find the right source? Score ranked document or chunk IDs against reviewed labels before calling a language model. Python 3.11+, standard library only.
+Python 3.11+, standard library only.
 
 ```sh
 python -m pip install hsrank
@@ -60,3 +70,14 @@ python -m pytest -q
 ## Releases
 
 Update the version in `pyproject.toml` and merge it into `main`. Push a matching tag from that commit, for example `git tag v0.1.1 && git push origin v0.1.1`. The CI workflow runs the tests, builds and checks the wheel and source distribution, then publishes both to PyPI using Trusted Publishing. Branch pushes and pull requests run checks only.
+
+## Which package do I need?
+
+| Task | Package | Use it to |
+| --- | --- | --- |
+| Split documents | [`hschunk`](https://pypi.org/project/hschunk/) | Turn a file into text chunks for indexing |
+| Ask a document | [`hsrag`](https://pypi.org/project/hsrag/) | Get an answer, quote and retrieved chunks |
+| Draft test cases | [`hsgolden`](https://pypi.org/project/hsgolden/) | Prepare questions and reference answers for review |
+| Measure retrieval | [`hsrank`](https://pypi.org/project/hsrank/) | Check the order and coverage of retrieved IDs |
+| Check an answer | [`hseval`](https://pypi.org/project/hseval/) | Verify a response inside your Python code |
+| Run a test suite | [`hsllmtest`](https://pypi.org/project/hsllmtest/) | Connect a system, run cases and inspect failures |
