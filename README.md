@@ -1,2 +1,56 @@
-# hsrank
-Measure RAG retrieval quality with hit rate, precision, recall and mean reciprocal rank at k. Pure Python, no model or API key required.
+# HSRank
+
+Did the retriever find the right source? Score ranked document or chunk IDs against reviewed labels before calling a language model. Python 3.11+, standard library only.
+
+```sh
+python -m pip install git+https://github.com/harshasuraweera/hsrank.git
+```
+
+```python
+from hsrank import score
+
+result = score(["travel", "policy"], relevant=["policy"], k=2)
+print(result.recall, result.mrr)  # 1.0 0.5
+```
+
+## Choosing a cutoff
+
+Run `python examples/compare.py` from a checkout. On three fictional queries the second position recovers one missed source. The extra slots also include irrelevant results.
+
+| Cutoff | Hit rate | Precision | Recall | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 33.3% | 33.3% | 33.3% | 0.333 |
+| 2 | 66.7% | 33.3% | 66.7% | 0.500 |
+
+```python
+from hsrank import evaluate
+
+retrieved = {"leave": ["travel", "policy"], "pay": ["payroll"]}
+relevant = {"leave": ["policy"], "pay": ["payroll"]}
+print(evaluate(retrieved, relevant, k=2))
+```
+
+## Reading the scores
+
+Each query has equal weight. At cutoff k, count each relevant ID once. Duplicates occupy a slot and short lists leave empty slots.
+
+| Metric | Per-query calculation |
+| --- | --- |
+| Hit rate | 1 if any relevant ID was found, otherwise 0 |
+| Precision | Unique relevant IDs found divided by k |
+| Recall | Unique relevant IDs found divided by all relevant IDs |
+| MRR | Reciprocal rank of the first relevant ID, or 0 for a miss |
+
+Supply at least one relevant ID per query. Queries missing from results score zero. Results without labels raise an error. Evaluate questions without a known source separately as abstention tests. Use stable IDs at the same granularity on both sides. For multiple chunks from the same document, use chunk IDs if the target is a passage.
+
+For generated answers, see [HSEval](https://github.com/harshasuraweera/hseval). HSRank evaluates retrieval only.
+
+## Run locally
+
+```sh
+git clone https://github.com/harshasuraweera/hsrank.git
+cd hsrank
+python -m pip install '.[test]'
+python examples/compare.py
+python -m pytest -q
+```
